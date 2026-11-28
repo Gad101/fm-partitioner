@@ -2,8 +2,10 @@
 """FM hypergraph bipartitioner.
 
     python3 run.py pass FILE    one FM pass from the .init partition
+    python3 run.py part FILE    partition from a random start, ignoring .init
 """
 import math
+import random
 import sys
 
 
@@ -91,6 +93,20 @@ def fm_pass(cells, nets, side):
     return cut_size(nets, side)
 
 
+def partition(cells, nets):
+    """Random balanced start, then FM passes until a pass stops lowering the cut."""
+    order = list(cells)
+    random.shuffle(order)
+    half = len(order) // 2
+    side = {c: 0 if i < half else 1 for i, c in enumerate(order)}
+    cut = cut_size(nets, side)
+    while True:
+        new_cut = fm_pass(cells, nets, side)
+        if new_cut >= cut:
+            return side
+        cut = new_cut
+
+
 def print_partition(cells, nets, side):
     print(f"CUT {cut_size(nets, side)}")
     print(" ".join(["PART0"] + sorted(c for c in cells if side[c] == 0)))
@@ -98,12 +114,16 @@ def print_partition(cells, nets, side):
 
 
 def main(argv):
-    if len(argv) < 3 or argv[1] != "pass":
-        sys.exit("usage: python3 run.py pass FILE")
+    if len(argv) < 3 or argv[1] not in ("pass", "part"):
+        sys.exit("usage: python3 run.py pass|part FILE")
     cells, nets, init = read_netlist(argv[2])
-    in_init = set(init)
-    side = {c: 0 if c in in_init else 1 for c in cells}
-    fm_pass(cells, nets, side)
+    if argv[1] == "pass":
+        in_init = set(init)
+        side = {c: 0 if c in in_init else 1 for c in cells}
+        fm_pass(cells, nets, side)
+    else:
+        random.seed(1)  # repeatable results between runs
+        side = partition(cells, nets)
     print_partition(cells, nets, side)
 
 
