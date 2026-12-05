@@ -43,3 +43,10 @@
 - **What was asked (later, on the look):** "Remove subtext '40 cells. 89 nets' etc, I don't think requirements ask for this. Does it explicitly require PART0 and PART1 or can we do Part A, Part B? The boxes for Part A and B need more contrast to stand out from the background. The nets being the same color as the cells for Part B does not sit well with me."
 - **What was asked (later, on reading the cut nets):** "[screenshot] They cover up the lines, you can't tell what is going where." (This led to each cut net meeting at the panel edge and running straight across the gap into its name tag.)
 - **What was kept:** `read_partition`, `draw_svg` and the `draw` branch of `main` in `run.py`.
+
+## 4. Experiments (alternatives study)
+
+- **Date:** 2026-12-05
+- **Tool:** Claude Opus 5.5
+- **What was asked:** "Since AI is allowed for experiments, do the experiments." Then: "Do FBB and make a document about the story and our conversation (include citations / the paper references so I know what belongs to what), and then do simulated annealing because that was mentioned in another part of the course earlier for cell placement in a chip." Then: "Make a document to tell me the methodology you used, the results, and why exactly some were faster than others or slower. Do not do citations from memory."
+- **What was kept:** everything in `experiments/`: `gen.py` (netlist generator), `fbb.py` (flow-based balanced bipartition with Lawler's net model, and the unconstrained min-cut lower bound), `sa.py` (simulated annealing), `compare.py` (runs FM, SA, FBB and FBB+FM, writes the table and charts), `common.py` and `README.md`. The results in `experiments/results/` come from running `compare.py`.
