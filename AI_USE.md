@@ -73,3 +73,10 @@
 - **Tool:** Claude Opus 5.5
 - **What was asked:** "Go" (to build report items 1, 2, 4 and 5 of the handout, after a summary of what was left).
 - **What was kept:** `experiments/report.py`, `experiments/scan_pass.py` (the first `fm_pass`, before gain buckets, kept for timing), the optional `trace` list in `fm_pass` in `run.py`, and `experiments/results/report.md` with its charts.
+
+## 8. Slides
+
+- **Date:** 2026-12-05
+- **Tool:** Claude Opus 5.5
+- **What was asked:** "Do the slides and presentation, and a script at approx 2 words per second for the presentation." Later: the full deck may be text-heavy since it serves as the report.
+- **What was kept:** `slides.pdf`. Every number in it comes from `run.py` and the scripts in `experiments/`; the references were checked against Crossref or the publisher's record.
