@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="Helvetica, Arial, sans-serif">
+<rect width="760" height="440" fill="#ffffff"/>
+<text x="80" y="28" font-size="18" font-weight="600" fill="#191919">Median cut against netlist size</text>
+<line x1="80" y1="380" x2="610" y2="380" stroke="#999"/>
+<line x1="80" y1="50" x2="80" y2="380" stroke="#999"/>
+<text x="345.0" y="422" font-size="13" text-anchor="middle" fill="#666">cells</text>
+<text x="18" y="215.0" font-size="13" text-anchor="middle" fill="#666" transform="rotate(-90 18 215.0)">median cut</text>
+<text x="80.0" y="398" font-size="12" text-anchor="middle" fill="#666">100</text>
+<text x="115.3" y="398" font-size="12" text-anchor="middle" fill="#666">200</text>
+<text x="186.0" y="398" font-size="12" text-anchor="middle" fill="#666">400</text>
+<text x="327.3" y="398" font-size="12" text-anchor="middle" fill="#666">800</text>
+<text x="610.0" y="398" font-size="12" text-anchor="middle" fill="#666">1600</text>
+<line x1="80" y1="380.0" x2="610" y2="380.0" stroke="#eee"/>
+<text x="72" y="384.0" font-size="12" text-anchor="end" fill="#666">0</text>
+<line x1="80" y1="297.5" x2="610" y2="297.5" stroke="#eee"/>
+<text x="72" y="301.5" font-size="12" text-anchor="end" fill="#666">95</text>
+<line x1="80" y1="215.0" x2="610" y2="215.0" stroke="#eee"/>
+<text x="72" y="219.0" font-size="12" text-anchor="end" fill="#666">191</text>
+<line x1="80" y1="132.5" x2="610" y2="132.5" stroke="#eee"/>
+<text x="72" y="136.5" font-size="12" text-anchor="end" fill="#666">286</text>
+<line x1="80" y1="50.0" x2="610" y2="50.0" stroke="#eee"/>
+<text x="72" y="54.0" font-size="12" text-anchor="end" fill="#666">382</text>
+<polyline points="80.0,372.2 115.3,364.4 186.0,344.6 327.3,326.4 610.0,272.4" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="80.0" cy="372.2" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="115.3" cy="364.4" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="186.0" cy="344.6" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="327.3" cy="326.4" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="610.0" cy="272.4" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="622" y="70" font-size="13" fill="#191919"><tspan fill="#257de0">■</tspan> FM</text>
+<polyline points="80.0,372.2 115.3,364.4 186.0,344.6 327.3,326.4 610.0,272.8" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="80.0" cy="372.2" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="115.3" cy="364.4" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="186.0" cy="344.6" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="327.3" cy="326.4" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<circle cx="610.0" cy="272.8" r="4" fill="#f47230" stroke="#fff" stroke-width="2"/>
+<text x="622" y="92" font-size="13" fill="#191919"><tspan fill="#f47230">■</tspan> SA</text>
+<polyline points="80.0,350.2 115.3,333.7 186.0,313.4 327.3,80.0 610.0,137.5" fill="none" stroke="#00a888" stroke-width="2"/>
+<circle cx="80.0" cy="350.2" r="4" fill="#00a888" stroke="#fff" stroke-width="2"/>
+<circle cx="115.3" cy="333.7" r="4" fill="#00a888" stroke="#fff" stroke-width="2"/>
+<circle cx="186.0" cy="313.4" r="4" fill="#00a888" stroke="#fff" stroke-width="2"/>
+<circle cx="327.3" cy="80.0" r="4" fill="#00a888" stroke="#fff" stroke-width="2"/>
+<circle cx="610.0" cy="137.5" r="4" fill="#00a888" stroke="#fff" stroke-width="2"/>
+<text x="622" y="114" font-size="13" fill="#191919"><tspan fill="#00a888">■</tspan> FBB</text>
+<polyline points="80.0,372.2 115.3,364.4 186.0,344.6 327.3,326.4 610.0,271.9" fill="none" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="80.0" cy="372.2" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2"/>
+<circle cx="115.3" cy="364.4" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2"/>
+<circle cx="186.0" cy="344.6" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2"/>
+<circle cx="327.3" cy="326.4" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2"/>
+<circle cx="610.0" cy="271.9" r="4" fill="#6a4ce2" stroke="#fff" stroke-width="2"/>
+<text x="622" y="136" font-size="13" fill="#191919"><tspan fill="#6a4ce2">■</tspan> FBB+FM</text>
+</svg>
