@@ -67,3 +67,9 @@
 - **The logic given:** run up to 100 random balanced starts, each with passes until the cut stops going down, and keep the best; stop starting new runs after 60 seconds so the grader's 120-second limit holds.
 - **What was kept:** `partition`, `STARTS` and `TIME_LIMIT` in `run.py`, and `starts=1` in `experiments/compare.py` so its FM numbers stay one start per seed.
 
+## 7. Report items
+
+- **Date:** 2026-12-05
+- **Tool:** Claude Opus 5.5
+- **What was asked:** "Go" (to build report items 1, 2, 4 and 5 of the handout, after a summary of what was left).
+- **What was kept:** `experiments/report.py`, `experiments/scan_pass.py` (the first `fm_pass`, before gain buckets, kept for timing), the optional `trace` list in `fm_pass` in `run.py`, and `experiments/results/report.md` with its charts.

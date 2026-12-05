@@ -56,8 +56,11 @@ def gain(cell, side, count, cell_nets):
     return g
 
 
-def fm_pass(cells, nets, side):
-    """Run one FM pass in place on side and return the final cut."""
+def fm_pass(cells, nets, side, trace=None):
+    """Run one FM pass in place on side and return the final cut.
+
+    If trace is a list, the cut before the first move and after every move is appended to it.
+    """
     n = len(cells)
     lo, hi = math.floor(0.4 * n), math.ceil(0.6 * n)
     cell_nets = {c: [] for c in cells}
@@ -107,6 +110,8 @@ def fm_pass(cells, nets, side):
         push(c)
     cut = cut_size(nets, side)
     best_cut, best_k, moves = cut, 0, []
+    if trace is not None:
+        trace.append(cut)
     while True:
         best = None
         for s in (0, 1):
@@ -144,6 +149,8 @@ def fm_pass(cells, nets, side):
         size[f] -= 1
         size[t] += 1
         moves.append(c)
+        if trace is not None:
+            trace.append(cut)
         if cut < best_cut:
             best_cut, best_k = cut, len(moves)
 

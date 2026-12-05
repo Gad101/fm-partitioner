@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="Helvetica, Arial, sans-serif">
+<rect width="760" height="420" fill="#ffffff"/>
+<text x="80" y="28" font-size="18" font-weight="600" fill="#191919">Time of one pass (log-log)</text>
+<text x="335.0" y="404" font-size="13" text-anchor="middle" fill="#000">cells</text>
+<text x="18" y="205.0" font-size="13" text-anchor="middle" fill="#000" transform="rotate(-90 18 205.0)">seconds</text>
+<line x1="80" y1="360.0" x2="590" y2="360.0" stroke="#eee"/>
+<text x="72" y="364.0" font-size="12" text-anchor="end" fill="#000">0.006</text>
+<line x1="80" y1="282.5" x2="590" y2="282.5" stroke="#eee"/>
+<text x="72" y="286.5" font-size="12" text-anchor="end" fill="#000">0.0441</text>
+<line x1="80" y1="205.0" x2="590" y2="205.0" stroke="#eee"/>
+<text x="72" y="209.0" font-size="12" text-anchor="end" fill="#000">0.324</text>
+<line x1="80" y1="127.5" x2="590" y2="127.5" stroke="#eee"/>
+<text x="72" y="131.5" font-size="12" text-anchor="end" fill="#000">2.38</text>
+<line x1="80" y1="50.0" x2="590" y2="50.0" stroke="#eee"/>
+<text x="72" y="54.0" font-size="12" text-anchor="end" fill="#000">17.5</text>
+<text x="80.0" y="378" font-size="12" text-anchor="middle" fill="#000">1000</text>
+<text x="182.0" y="378" font-size="12" text-anchor="middle" fill="#000">2000</text>
+<text x="284.0" y="378" font-size="12" text-anchor="middle" fill="#000">4000</text>
+<text x="386.0" y="378" font-size="12" text-anchor="middle" fill="#000">8000</text>
+<text x="488.0" y="378" font-size="12" text-anchor="middle" fill="#000">16000</text>
+<text x="590.0" y="378" font-size="12" text-anchor="middle" fill="#000">32000</text>
+<line x1="80" y1="360" x2="590" y2="360" stroke="#000"/>
+<line x1="80" y1="50" x2="80" y2="360" stroke="#000"/>
+<polyline points="80.0,360.0 182.0,333.1 284.0,301.5 386.0,275.3 488.0,243.3 590.0,208.5" fill="none" stroke="#257de0" stroke-width="2"/>
+<circle cx="80.0" cy="360.0" r="3.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="182.0" cy="333.1" r="3.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="284.0" cy="301.5" r="3.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="386.0" cy="275.3" r="3.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="488.0" cy="243.3" r="3.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<circle cx="590.0" cy="208.5" r="3.5" fill="#257de0" stroke="#fff" stroke-width="1.5"/>
+<text x="602" y="70" font-size="13" fill="#191919"><tspan fill="#257de0">■</tspan> gain buckets</text>
+<polyline points="80.0,158.9 182.0,101.9 284.0,50.0" fill="none" stroke="#f47230" stroke-width="2"/>
+<circle cx="80.0" cy="158.9" r="3.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="182.0" cy="101.9" r="3.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<circle cx="284.0" cy="50.0" r="3.5" fill="#f47230" stroke="#fff" stroke-width="1.5"/>
+<text x="602" y="92" font-size="13" fill="#191919"><tspan fill="#f47230">■</tspan> plain scan</text>
+</svg>
