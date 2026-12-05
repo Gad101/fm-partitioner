@@ -50,3 +50,11 @@
 - **Tool:** Claude Opus 5.5
 - **What was asked:** "Since AI is allowed for experiments, do the experiments." Then: "Do FBB and make a document about the story and our conversation (include citations / the paper references so I know what belongs to what), and then do simulated annealing because that was mentioned in another part of the course earlier for cell placement in a chip." Then: "Make a document to tell me the methodology you used, the results, and why exactly some were faster than others or slower. Do not do citations from memory."
 - **What was kept:** everything in `experiments/`: `gen.py` (netlist generator), `fbb.py` (flow-based balanced bipartition with Lawler's net model, and the unconstrained min-cut lower bound), `sa.py` (simulated annealing), `compare.py` (runs FM, SA, FBB and FBB+FM, writes the table and charts), `common.py` and `README.md`. The results in `experiments/results/` come from running `compare.py`.
+
+## 5. Gain buckets and side counts
+
+- **Date:** 2026-12-05
+- **Tool:** Claude Opus 5.5
+- **What was asked:** "Okay do the final part of run.py. Use gain buckets, and recommend to me other optimizations." Then, on whether it runs in linear time like the paper: yes to working out the starting gains from each net's side counts.
+- **The logic given:** gain buckets in `fm_pass` (one set of buckets per side, gain ties broken by the smallest name, and after each move only the gains of cells on the moved cell's nets are updated, using each net's count of cells on each side); `gain` reads those side counts instead of walking every net.
+- **What was kept:** the gain buckets and side counts in `fm_pass`, and the new `gain` in `run.py`. The `pass` output was checked to be the same as before on both public cases and on 3,000 random netlists.

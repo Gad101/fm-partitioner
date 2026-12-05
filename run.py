@@ -5,6 +5,7 @@
     python3 run.py part FILE    partition from a random start, ignoring .init
     python3 run.py draw FILE PARTITION    SVG of a partition file
 """
+import heapq
 import math
 import random
 import sys
@@ -40,13 +41,13 @@ def cut_size(nets, side):
     return sum(1 for members in nets.values() if len({side[c] for c in members}) == 2)
 
 
-def gain(cell, side, nets, cell_nets):
+def gain(cell, side, count, cell_nets):
     g = 0
+    s = side[cell]
     for n in cell_nets[cell]:
-        same = sum(1 for c in nets[n] if side[c] == side[cell])
-        if same == 1:
+        if count[n][s] == 1:  # cell is the last one on its side
             g += 1
-        if same == len(nets[n]):
+        if count[n][1 - s] == 0:  # whole net is on cell's side
             g -= 1
     return g
 
@@ -63,29 +64,82 @@ def fm_pass(cells, nets, side):
     size = [0, 0]
     for c in cells:
         size[side[c]] += 1
+    count = {name: [0, 0] for name in nets}  # count[net][s] = its cells on side s
+    for name, members in nets.items():
+        for c in members:
+            count[name][side[c]] += 1
 
-    free = sorted(cells)
+    # Gain buckets: buckets[s][g] is a heap of the free cells on side s with
+    # gain g, so heap[0] is the smallest name (the tie rule). Old entries are
+    # left in place and skipped when they reach the top (cell locked or its
+    # gain has changed). top[s] is the highest gain that may be non-empty.
+    pmax = max((len(ns) for ns in cell_nets.values()), default=0)
+    g_of = {c: gain(c, side, count, cell_nets) for c in cells}
+    buckets = [{}, {}]
+    top = [-pmax - 1, -pmax - 1]
+    locked = set()
+
+    def push(c):
+        s, g = side[c], g_of[c]
+        heapq.heappush(buckets[s].setdefault(g, []), c)
+        top[s] = max(top[s], g)
+
+    def bump(c, d):
+        if c not in locked:
+            g_of[c] += d
+            push(c)
+
+    def best_on(s):
+        while top[s] >= -pmax:
+            heap = buckets[s].get(top[s], [])
+            while heap and (heap[0] in locked or g_of[heap[0]] != top[s]):
+                heapq.heappop(heap)
+            if heap:
+                return heap[0]
+            top[s] -= 1
+        return None
+
+    for c in cells:
+        push(c)
     cut = cut_size(nets, side)
     best_cut, best_k, moves = cut, 0, []
     while True:
         best = None
-        for c in free:
-            s = side[c]
+        for s in (0, 1):
             if size[s] - 1 < lo or size[1 - s] + 1 > hi:
                 continue
-            g = gain(c, side, nets, cell_nets)
-            # free is sorted, so strict > keeps the first name on a gain tie.
-            if best is None or g > best[0]:
-                best = (g, c)
+            c = best_on(s)
+            if c is not None and (best is None or (-g_of[c], c) < (-g_of[best], best)):
+                best = c
         if best is None:
             break
-        g, c = best
-        size[side[c]] -= 1
-        side[c] = 1 - side[c]
-        size[side[c]] += 1
-        free.remove(c)
+        c, f, t = best, side[best], 1 - side[best]
+        locked.add(c)
+        cut -= g_of[c]
+        # Only nets of c change, and only when a side count passes through 0 or 1.
+        # side[c] still reads f here, but c is locked so bump skips it.
+        for name in cell_nets[c]:
+            cnt = count[name]
+            if cnt[t] == 0:
+                for x in nets[name]:
+                    bump(x, +1)
+            elif cnt[t] == 1:
+                for x in nets[name]:
+                    if side[x] == t:
+                        bump(x, -1)
+            cnt[f] -= 1
+            cnt[t] += 1
+            if cnt[f] == 0:
+                for x in nets[name]:
+                    bump(x, -1)
+            elif cnt[f] == 1:
+                for x in nets[name]:
+                    if side[x] == f:
+                        bump(x, +1)
+        side[c] = t
+        size[f] -= 1
+        size[t] += 1
         moves.append(c)
-        cut -= g
         if cut < best_cut:
             best_cut, best_k = cut, len(moves)
 
