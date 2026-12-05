@@ -58,3 +58,12 @@
 - **What was asked:** "Okay do the final part of run.py. Use gain buckets, and recommend to me other optimizations." Then, on whether it runs in linear time like the paper: yes to working out the starting gains from each net's side counts.
 - **The logic given:** gain buckets in `fm_pass` (one set of buckets per side, gain ties broken by the smallest name, and after each move only the gains of cells on the moved cell's nets are updated, using each net's count of cells on each side); `gain` reads those side counts instead of walking every net.
 - **What was kept:** the gain buckets and side counts in `fm_pass`, and the new `gain` in `run.py`. The `pass` output was checked to be the same as before on both public cases and on 3,000 random netlists.
+
+## 6. Many starts in `part`
+
+- **Date:** 2026-12-05
+- **Tool:** Claude Opus 5.5
+- **What was asked:** "Okay for run py I need to implement the many starts logic."
+- **The logic given:** run up to 100 random balanced starts, each with passes until the cut stops going down, and keep the best; stop starting new runs after 60 seconds so the grader's 120-second limit holds.
+- **What was kept:** `partition`, `STARTS` and `TIME_LIMIT` in `run.py`, and `starts=1` in `experiments/compare.py` so its FM numbers stay one start per seed.
+

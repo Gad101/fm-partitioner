@@ -30,7 +30,7 @@ SIZES = [100, 200, 400, 800, 1600]
 
 def run_fm(cells, nets, seed):
     random.seed(seed)
-    return partition(cells, nets)
+    return partition(cells, nets, starts=1)
 
 
 def run_sa(cells, nets, seed):
