@@ -80,3 +80,10 @@
 - **Tool:** Claude Opus 5.5
 - **What was asked:** "Do the slides and presentation, and a script at approx 2 words per second for the presentation." Later: the full deck may be text-heavy since it serves as the report.
 - **What was kept:** `slides.pdf`. Every number in it comes from `run.py` and the scripts in `experiments/`; the references were checked against Crossref or the publisher's record.
+
+## 9. Presentation
+
+- **Date:** 2026-12-05
+- **Tool:** Claude Opus 5.5
+- **What was asked:** "Do the slides and presentation, and a script at approx 2 words per second for the presentation ... optimize for more graphs and images, and any supporting numbers, no text walls." Then: "Presentation add some slides or something after the end to address questions that may be brought up," and to add the output of `run.py` to the results slide.
+- **What was kept:** `presentation.pdf`. Every number in it comes from `run.py` and the scripts in `experiments/`.
