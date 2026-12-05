@@ -1,0 +1,45 @@
+# AI use
+
+## 1. The `pass` command
+
+- **Date:** 2026-11-26
+- **Tool:** Claude Opus 5.5
+- **What was asked:** "I am not familiar with Python. Turn this logic into Python and explain to me every line."
+- **The logic given:**
+  1. Read the netlist: the `.cells`, `.net` and `.init` lines.
+  2. Put the `.init` cells in PART0 and every other cell in PART1.
+  3. Run one FM pass:
+     - Start with every cell unlocked.
+     - Gain of a cell = +1 for each of its nets where it is the last cell on its side,
+       and -1 for each of its nets that lies entirely on its side.
+     - Repeatedly move the unlocked cell with the highest gain, then lock it.
+     - Only take moves that keep each side between floor(0.4n) and ceil(0.6n) cells, where n is the
+       number of cells: 0.4n rounded down is the minimum and 0.6n rounded up is the maximum
+       (for example, 8 cells gives floor(3.2) = 3 and ceil(4.8) = 5, so each side holds 3 to 5 cells).
+     - Break gain ties by cell name, in ascending order.
+     - Stop when no unlocked cell can legally move.
+     - Keep the prefix of moves with the smallest cut; on a tie, keep the shortest prefix.
+  4. Print `CUT k`, `PART0 ...` and `PART1 ...`, with the names sorted.
+- **What was kept:** `read_netlist`, `cut_size`, `gain`, `fm_pass`, `print_partition` and `main` in `run.py`.
+
+## 2. The `part` command
+
+- **Date:** 2026-11-29
+- **Tool:** Claude Opus 5.5
+- **What was asked:** "I am not familiar with Python. Turn this logic into Python and explain to me every line."
+- **The logic given:**
+  1. Ignore `.init`.
+  2. Shuffle the cells, then put the first half in PART0 and the rest in PART1
+     (a random balanced start, with a fixed seed so every run gives the same result).
+  3. Run FM passes until a pass no longer lowers the cut.
+  4. Print the result.
+- **What was kept:** `partition` and the `part` branch of `main` in `run.py`.
+
+## 3. The `draw` command
+
+- **Date:** 2026-12-05
+- **Tool:** Claude Opus 5.5
+- **What was asked (first):** "Is there any simple push I can make right now? I don't want to do the part command yet." Then, yes to: write the `draw` command, `python3 run.py draw FILE PARTITION`, which prints an SVG of a partition with the two sides as separate regions, every cell named, every net drawn as a star, the cut nets standing out, and the cut and side sizes in the title.
+- **What was asked (later, on the look):** "Remove subtext '40 cells. 89 nets' etc, I don't think requirements ask for this. Does it explicitly require PART0 and PART1 or can we do Part A, Part B? The boxes for Part A and B need more contrast to stand out from the background. The nets being the same color as the cells for Part B does not sit well with me."
+- **What was asked (later, on reading the cut nets):** "[screenshot] They cover up the lines, you can't tell what is going where." (This led to each cut net meeting at the panel edge and running straight across the gap into its name tag.)
+- **What was kept:** `read_partition`, `draw_svg` and the `draw` branch of `main` in `run.py`.
