@@ -87,3 +87,10 @@
 - **Tool:** Claude Opus 5.5
 - **What was asked:** "Do the slides and presentation, and a script at approx 2 words per second for the presentation ... optimize for more graphs and images, and any supporting numbers, no text walls." Then: "Presentation add some slides or something after the end to address questions that may be brought up," and to add the output of `run.py` to the results slide.
 - **What was kept:** `presentation.pdf`. Every number in it comes from `run.py` and the scripts in `experiments/`.
+
+## 10. Hidden-test results and the 5-minute presentation
+
+- **Date:** 2026-12-06
+- **Tool:** Claude Opus 5.5
+- **What was asked:** "Do everything else and adjust the presentation and script for the new time limit," after the hidden tests were released. Then: "Can you double check the 18 cut? Make sure everything is coherent and properly measured." Then: slide titles should state the point directly, in plain language.
+- **What was kept:** `presentation.pdf` cut to a 5-minute talk with a live-demo slide, and the results slide in `presentation.pdf` and `slides.pdf` extended with the hidden tests (part16, skew55, part200). Every slide title in both decks was rewritten as a plain statement of its result. Every cut was recounted from the input and output files by a separate checker, and each time is the median of three runs of `run.py part`.
